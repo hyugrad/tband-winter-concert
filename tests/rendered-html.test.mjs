@@ -98,6 +98,7 @@ test("server-renders the FNL concert page", async () => {
   assert.match(html, /<details class="fnl-setlist">/);
   assert.doesNotMatch(html, /class="fnl-setlist" open/);
   assert.match(html, /전체 셋리스트/);
+  assert.match(html, /18(?:<!-- -->)? SONGS/);
   assert.match(html, /눌러서 펼쳐보기/);
   assert.match(html, /셋리스트 접기/);
   assert.match(html, /원곡 듣기 ↗/);
@@ -117,7 +118,43 @@ test("server-renders the FNL concert page", async () => {
   assert.match(html, /https:\/\/www\.youtube\.com\/watch\?v=Rg42mGBDzzQ/);
   assert.match(html, /좋지 아니한가/);
   assert.match(html, /https:\/\/www\.youtube\.com\/watch\?v=kjYm0lA7XYQ/);
+  assert.match(html, /Intro - Flowering/);
+  assert.match(html, /https:\/\/www\.youtube\.com\/watch\?v=2-P-NIiLiQc/);
   assert.doesNotMatch(html, /염라|윤하 ver\.|iq1XuC4R024/);
+
+  const rundownStart = html.indexOf("RUN OF SHOW");
+  const rundownEnd = html.indexOf("BOX OFFICE", rundownStart);
+  const rundown = html.slice(rundownStart, rundownEnd);
+  const songPosition = (title) => rundown.indexOf(title);
+  const expectedSongOrder = [
+    "Intro - Flowering",
+    "21세기의 어떤 날",
+    "샤이닝",
+    "Time Is Running Out",
+    "질풍가도",
+    "좋지 아니한가",
+    "난춘",
+    "Pretender",
+    "입춘",
+    "불",
+    "노래는 불빛처럼 달린다",
+    "알루미늄",
+    "사랑하게 될 거야",
+    "혜성",
+    "첫 눈에 널 사랑할 수는 없었을까",
+    "TOMBOY",
+    "Highlight",
+    "그대에게",
+  ];
+  const songPositions = expectedSongOrder.map(songPosition);
+
+  assert.ok(rundownStart >= 0 && rundownEnd > rundownStart);
+  assert.ok(songPosition("NEW RIVER") < songPosition("SET 2"));
+  assert.ok(songPosition("SET 2") < songPosition("SET 1"));
+  assert.ok(songPositions.every((position) => position >= 0));
+  assert.deepEqual(songPositions, [...songPositions].sort((a, b) => a - b));
+  assert.match(rundown, /TOMBOY[\s\S]*혁오/);
+  assert.match(rundown, /그대에게[\s\S]*신해철/);
   assert.match(html, /5,000원/);
   assert.match(html, /사전 예매/);
   assert.doesNotMatch(html, /현장 결제|Instagram DM/);
