@@ -3,12 +3,13 @@ export type Song = {
   artist: string;
   youtube: string;
   note?: string;
+  isIntro?: boolean;
 };
 
 export type SetlistGroup = {
   id: string;
   band: string;
-  label: string;
+  label?: string;
   songs: Song[];
 };
 
@@ -92,12 +93,12 @@ export const setlists: SetlistGroup[] = [
   {
     id: "new-river-set",
     band: "NEW RIVER",
-    label: "SET",
     songs: [
       {
         title: "Intro - Flowering",
         artist: "LUCY",
         youtube: "https://www.youtube.com/watch?v=2-P-NIiLiQc",
+        isIntro: true,
       },
       {
         title: "21세기의 어떤 날",
