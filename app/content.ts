@@ -90,6 +90,80 @@ export const encore = {
 
 export const setlists: SetlistGroup[] = [
   {
+    id: "new-river-set",
+    band: "NEW RIVER",
+    label: "SET",
+    songs: [
+      {
+        title: "Intro - Flowering",
+        artist: "LUCY",
+        youtube: "https://www.youtube.com/watch?v=2-P-NIiLiQc",
+      },
+      {
+        title: "21세기의 어떤 날",
+        artist: "LUCY",
+        youtube: "https://www.youtube.com/watch?v=Rg42mGBDzzQ",
+      },
+      {
+        title: "샤이닝",
+        artist: "자우림",
+        youtube: "https://www.youtube.com/watch?v=y6tMA7mjFiA",
+      },
+      {
+        title: "Time Is Running Out",
+        artist: "MUSE",
+        youtube: "https://www.youtube.com/watch?v=O2IuJPh6h_A",
+      },
+      {
+        title: "질풍가도",
+        artist: "유정석",
+        youtube: "https://www.youtube.com/watch?v=R1oY3eojua8",
+      },
+      {
+        title: "좋지 아니한가",
+        artist: "유다빈밴드",
+        youtube: "https://www.youtube.com/watch?v=kjYm0lA7XYQ",
+      },
+    ],
+  },
+  {
+    id: "24hz-set-2",
+    band: "24Hz",
+    label: "SET 2",
+    songs: [
+      {
+        title: "난춘",
+        artist: "새소년",
+        youtube: "https://www.youtube.com/watch?v=KsznX5j2oQ0",
+      },
+      {
+        title: "Pretender",
+        artist: "OFFICIAL HIGE DANDISM",
+        youtube: "https://www.youtube.com/watch?v=TQ8WlA2GXbk",
+      },
+      {
+        title: "입춘",
+        artist: "한로로",
+        youtube: "https://www.youtube.com/watch?v=pNi9PjmbUrI",
+      },
+      {
+        title: "불",
+        artist: "유다빈밴드",
+        youtube: "https://www.youtube.com/watch?v=zugB7NqCsg8",
+      },
+      {
+        title: "노래는 불빛처럼 달린다",
+        artist: "유다빈밴드",
+        youtube: "https://www.youtube.com/watch?v=NMrQlOg5Ouc",
+      },
+      {
+        title: "알루미늄",
+        artist: "브로큰 발렌타인",
+        youtube: "https://www.youtube.com/watch?v=Cz10jwWy98E",
+      },
+    ],
+  },
+  {
     id: "24hz-set-1",
     band: "24Hz",
     label: "SET 1",
@@ -100,19 +174,9 @@ export const setlists: SetlistGroup[] = [
         youtube: "https://www.youtube.com/watch?v=h0KIWaUEIgQ",
       },
       {
-        title: "그대에게",
-        artist: "무한궤도",
-        youtube: "https://www.youtube.com/watch?v=SVxiqGiLMCM",
-      },
-      {
         title: "혜성",
         artist: "윤하",
         youtube: "https://www.youtube.com/watch?v=ZnR0JiQGxRE",
-      },
-      {
-        title: "Highlight",
-        artist: "터치드",
-        youtube: "https://www.youtube.com/watch?v=xY6Vf3dLHZ0",
       },
       {
         title: "첫 눈에 널 사랑할 수는 없었을까",
@@ -121,77 +185,18 @@ export const setlists: SetlistGroup[] = [
       },
       {
         title: "TOMBOY",
-        artist: "HYUKOH",
+        artist: "혁오",
         youtube: "https://www.youtube.com/watch?v=pC6tPEaAiYU",
       },
-    ],
-  },
-  {
-    id: "24hz-set-2",
-    band: "24Hz",
-    label: "SET 2",
-    songs: [
       {
-        title: "입춘",
-        artist: "한로로",
-        youtube: "https://www.youtube.com/watch?v=pNi9PjmbUrI",
+        title: "Highlight",
+        artist: "터치드",
+        youtube: "https://www.youtube.com/watch?v=xY6Vf3dLHZ0",
       },
       {
-        title: "난춘",
-        artist: "새소년",
-        youtube: "https://www.youtube.com/watch?v=KsznX5j2oQ0",
-      },
-      {
-        title: "불",
-        artist: "유다빈밴드",
-        youtube: "https://www.youtube.com/watch?v=zugB7NqCsg8",
-      },
-      {
-        title: "알루미늄",
-        artist: "브로큰 발렌타인",
-        youtube: "https://www.youtube.com/watch?v=Cz10jwWy98E",
-      },
-      {
-        title: "Pretender",
-        artist: "OFFICIAL HIGE DANDISM",
-        youtube: "https://www.youtube.com/watch?v=TQ8WlA2GXbk",
-      },
-      {
-        title: "노래는 불빛처럼 달린다",
-        artist: "유다빈밴드",
-        youtube: "https://www.youtube.com/watch?v=NMrQlOg5Ouc",
-      },
-    ],
-  },
-  {
-    id: "new-river-set",
-    band: "NEW RIVER",
-    label: "SET",
-    songs: [
-      {
-        title: "좋지 아니한가",
-        artist: "유다빈밴드",
-        youtube: "https://www.youtube.com/watch?v=kjYm0lA7XYQ",
-      },
-      {
-        title: "샤이닝",
-        artist: "자우림",
-        youtube: "https://www.youtube.com/watch?v=y6tMA7mjFiA",
-      },
-      {
-        title: "질풍가도",
-        artist: "유정석",
-        youtube: "https://www.youtube.com/watch?v=R1oY3eojua8",
-      },
-      {
-        title: "Time Is Running Out",
-        artist: "Muse",
-        youtube: "https://www.youtube.com/watch?v=O2IuJPh6h_A",
-      },
-      {
-        title: "21세기의 어떤 날",
-        artist: "LUCY",
-        youtube: "https://www.youtube.com/watch?v=Rg42mGBDzzQ",
+        title: "그대에게",
+        artist: "신해철",
+        youtube: "https://www.youtube.com/watch?v=SVxiqGiLMCM",
       },
     ],
   },
