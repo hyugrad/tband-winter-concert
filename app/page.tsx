@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Static export serves supplied artwork without runtime optimization. */
-import { bands, encore, event, setlists } from "./content";
+import { bands, encore, event, setlists, type Song } from "./content";
 import { EventCountdown } from "./event-countdown";
 import { ScrollExperience } from "./scroll-experience";
 import { VenueActions } from "./venue-actions";
@@ -29,6 +29,16 @@ const faqs = [
     reservationLink: false,
   },
 ];
+
+function formatSongOrder(songs: Song[], songIndex: number) {
+  if (songs[songIndex].isIntro) return "—";
+
+  const performanceNumber = songs
+    .slice(0, songIndex + 1)
+    .filter((song) => !song.isIntro).length;
+
+  return String(performanceNumber).padStart(2, "0");
+}
 
 export default function Home() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -262,14 +272,14 @@ export default function Home() {
                     <span>{String(groupIndex + 1).padStart(2, "0")}</span>
                     <div>
                       <h3>{group.band}</h3>
-                      <p>{group.label}</p>
+                      {group.label && <p>{group.label}</p>}
                     </div>
                     <small>{group.songs.length} SONGS</small>
                   </header>
                   <ol>
                     {group.songs.map((song, songIndex) => (
                       <li key={`${group.id}-${song.title}`}>
-                        <span>{String(songIndex + 1).padStart(2, "0")}</span>
+                        <span>{formatSongOrder(group.songs, songIndex)}</span>
                         <div>
                           <strong>{song.title}</strong>
                           <small>{song.artist}</small>

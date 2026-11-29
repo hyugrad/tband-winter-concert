@@ -149,8 +149,16 @@ test("server-renders the FNL concert page", async () => {
   const songPositions = expectedSongOrder.map(songPosition);
 
   assert.ok(rundownStart >= 0 && rundownEnd > rundownStart);
-  assert.ok(songPosition("NEW RIVER") < songPosition("SET 2"));
-  assert.ok(songPosition("SET 2") < songPosition("SET 1"));
+  const newRiverStart = songPosition("NEW RIVER");
+  const set2Start = songPosition("SET 2");
+  const set1Start = songPosition("SET 1");
+  const newRiverRundown = rundown.slice(newRiverStart, set2Start);
+
+  assert.ok(newRiverStart < set2Start);
+  assert.ok(set2Start < set1Start);
+  assert.doesNotMatch(newRiverRundown, /<p>SET<\/p>/);
+  assert.match(newRiverRundown, /<span>—<\/span><div><strong>Intro - Flowering/);
+  assert.match(newRiverRundown, /<span>01<\/span><div><strong>21세기의 어떤 날/);
   assert.ok(songPositions.every((position) => position >= 0));
   assert.deepEqual(songPositions, [...songPositions].sort((a, b) => a - b));
   assert.match(rundown, /TOMBOY[\s\S]*혁오/);
